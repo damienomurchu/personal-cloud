@@ -1,0 +1,20 @@
+services:
+  sveltia:
+    image: ${NGINX_IMAGE:-nginx:stable-alpine}
+    restart: unless-stopped
+    ports:
+      - "${CMS_BIND_ADDRESS:-127.0.0.1}:${CMS_PORT:-8085}:80"
+    volumes:
+      - type: bind
+        source: ${SVELTIA_DATA_DIR:?Set SVELTIA_DATA_DIR}
+        target: /usr/share/nginx/html
+        read_only: true
+        bind:
+          create_host_path: false
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null http://127.0.0.1/ && wget -q -O /dev/null http://127.0.0.1/config.yml && wget -q -O /dev/null http://127.0.0.1/assets/sveltia-cms.js']
+      interval: 30s
+      timeout: 10s
+      retries: 3

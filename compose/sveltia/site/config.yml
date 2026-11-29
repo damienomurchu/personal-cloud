@@ -1,0 +1,25 @@
+backend:
+  name: github
+  repo: damienomurchu/idlecuriousity
+  branch: main
+
+site_url: https://write.idlecuriousity.net
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: blog
+    label: Blog posts
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
+      - { label: Description, name: description, widget: text, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: true }
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Body, name: body, widget: markdown }
